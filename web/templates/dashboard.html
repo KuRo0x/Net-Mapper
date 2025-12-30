@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetMapper Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { 
+            color: #333; 
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-align: center;
+        }
+        h3 { 
+            color: #555; 
+            margin: 30px 0 15px 0;
+            font-size: 1.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            background: white;
+            margin-top: 20px;
+        }
+        th, td { 
+            padding: 15px; 
+            border: 1px solid #e0e0e0; 
+            text-align: left; 
+        }
+        th { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        tr:nth-child(even) { background: #f9f9f9; }
+        tr:hover { background: #f0f0f0; transition: background 0.3s; }
+        
+        .alert { 
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white; 
+            padding: 15px 20px; 
+            margin-bottom: 15px; 
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(245, 87, 108, 0.3);
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .alert strong { 
+            font-size: 1.1em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .status-new { 
+            color: #ff9800; 
+            font-weight: bold;
+            background: #fff3e0;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        .status-known { 
+            color: #4caf50; 
+            font-weight: bold;
+            background: #e8f5e9;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        .status-suspicious {
+            color: #f44336;
+            font-weight: bold;
+            background: #ffebee;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        
+        .no-data {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+            font-style: italic;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            gap: 20px;
+        }
+        
+        .stat-card {
+            flex: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .stat-card h2 {
+            font-size: 2.5em;
+            margin-bottom: 5px;
+        }
+        
+        .stat-card p {
+            font-size: 1em;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛡️ NetMapper Network Status</h1>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <h2>{{ devices|length }}</h2>
+                <p>Total Devices</p>
+            </div>
+            <div class="stat-card">
+                <h2>{{ alerts|length }}</h2>
+                <p>Active Alerts</p>
+            </div>
+        </div>
+
+        <h3>📢 Latest Alerts</h3>
+        {% if alerts %}
+            {% for alert in alerts %}
+                <div class="alert">
+                    <strong>{{ alert.alert_type }}:</strong> {{ alert.message }} 
+                    <span style="float: right; opacity: 0.8;">{{ alert.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</span>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-data">No alerts at this time 👍</div>
+        {% endif %}
+
+        <h3>🖥️ Detected Devices</h3>
+        {% if devices %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>IP Address</th>
+                        <th>MAC Address</th>
+                        <th>Status</th>
+                        <th>First Seen</th>
+                        <th>Last Seen</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for device in devices %}
+                    <tr>
+                        <td><strong>{{ device.ip_address or 'N/A' }}</strong></td>
+                        <td><code>{{ device.mac_address }}</code></td>
+                        <td><span class="status-{{ device.trust_level }}">{{ device.trust_level.upper() }}</span></td>
+                        <td>{{ device.first_seen.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>{{ device.last_seen.strftime('%H:%M:%S') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="no-data">No devices detected yet. Run a network scan to discover devices! 🔍</div>
+        {% endif %}
+    </div>
+</body>
+</html>

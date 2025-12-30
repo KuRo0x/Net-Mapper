@@ -1,0 +1,13 @@
+/* NetMapper Custom Styles */
+
+:root {
+    --primary-color: #667eea;
+    --secondary-color: #764ba2;
+    --success-color: #4caf50;
+    --warning-color: #ff9800;
+    --danger-color: #f44336;
+    --dark-color: #333;
+    --light-bg: #f9f9f9;
+}
+
+/* Optional: Add custom styles here for future enhancements */

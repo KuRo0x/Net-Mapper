@@ -1,0 +1,10 @@
+include README.md
+include LICENSE
+include requirements.txt
+include config.py
+recursive-include web/templates *.html
+recursive-include web/static *.css *.js *.png *.jpg *.svg
+recursive-include docs *.md
+recursive-exclude * __pycache__
+recursive-exclude * *.py[co]
+recursive-exclude * *.db
