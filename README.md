@@ -97,8 +97,8 @@ Net-Mapper/
 ├── 📄 setup.py                 # Package installation script
 ├── 📄 requirements.txt         # Python dependencies
 ├── 📄 LICENSE                  # MIT License
-├── 📄 .gitignore              # Git ignore rules
-└── 📄 README.md               # This file
+├── 📄 .gitignore               # Git ignore rules
+└── 📄 README.md                # This file
 ```
 
 ---
