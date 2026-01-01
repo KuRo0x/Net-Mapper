@@ -5,14 +5,14 @@
 ### Root Files
 ```
 .gitignore              # Git ignore patterns
-__init__.py            # Package initialization
-config.py              # Configuration settings
-LICENSE                # MIT License
-MANIFEST.in            # Package manifest
-README.md              # Main documentation
-requirements.txt       # Python dependencies
-run.py                 # Application entry point
-setup.py               # Package installer
+__init__.py             # Package initialization
+config.py               # Configuration settings
+LICENSE                 # MIT License
+MANIFEST.in             # Package manifest
+README.md               # Main documentation
+requirements.txt        # Python dependencies
+run.py                  # Application entry point
+setup.py                # Package installer
 ```
 
 ### Core Package (`core/`)
