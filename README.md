@@ -61,18 +61,18 @@ NetMapper is a real-time network device discovery and monitoring system built wi
 ```
 Net-Mapper/
 ├── 📂 core/                    # Core functionality
-│   ├── discovery.py           # Active network scanning (ARP)
-│   ├── passive_sniffer.py     # Passive traffic monitoring
-│   ├── correlation_engine.py  # Device tracking & DB sync
+│   ├── discovery.py            # Active network scanning (ARP)
+│   ├── passive_sniffer.py      # Passive traffic monitoring
+│   ├── correlation_engine.py   # Device tracking & DB sync
 │   └── __init__.py
 │
 ├── 📂 db/                      # Database layer
-│   ├── database.py            # SQLAlchemy models
+│   ├── database.py             # SQLAlchemy models
 │   └── __init__.py
 │
 ├── 📂 web/                     # Web interface
-│   ├── app.py                 # Flask application
-│   ├── routes.py              # API routes
+│   ├── app.py                  # Flask application
+│   ├── routes.py               # API routes
 │   ├── __init__.py
 │   ├── templates/             # HTML templates
 │   │   └── dashboard.html
@@ -86,8 +86,8 @@ Net-Mapper/
 │   └── start_monitor.py       # Start passive monitoring
 │
 ├── 📂 docs/                    # Documentation
-│   ├── INSTALLATION.md        # Installation guide
-│   └── API.md                 # API documentation
+│   ├── INSTALLATION.md         # Installation guide
+│   └── API.md                  # API documentation
 │
 ├── 📂 data/                    # Database storage (auto-generated)
 │   └── netmapper.db
