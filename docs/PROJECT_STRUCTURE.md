@@ -171,7 +171,7 @@ Ready to share? The project includes:
 
 Install as a package:
 ```bash
-pip install git+https://github.com/yourusername/net-mapper.git
+pip install git+https://github.com/KuRo0x/net-mapper.git
 ```
 
 Or build and distribute:
