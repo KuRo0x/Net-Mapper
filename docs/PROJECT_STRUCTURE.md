@@ -182,7 +182,4 @@ pip install dist/netmapper-1.0.0-py3-none-any.whl
 
 ---
 
-**Total Files:** 25 files across 6 directories
-**Lines of Code:** ~1000+ lines of Python
-**Documentation:** 3 markdown files
-**Ready for:** Development, testing, and deployment
+
