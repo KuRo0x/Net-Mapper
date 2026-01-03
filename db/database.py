@@ -9,7 +9,7 @@ This module defines the SQLAlchemy models for:
 from datetime import datetime
 from flask_sqlalchemy import SQLAlchemy
 
-# Initialize the db object (we will link this to the Flask app later)
+# Initialize the db object 
 db = SQLAlchemy()
 
 class Device(db.Model):
