@@ -22,6 +22,10 @@ def create_app():
     app.config['SQLALCHEMY_DATABASE_URI'] = f'sqlite:///{db_path.replace(os.sep, "/")}'
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
+    # Ensure data directory exists
+    data_dir = os.path.dirname(db_path)
+    os.makedirs(data_dir, exist_ok=True)
+
     db.init_app(app)
     register_routes(app)
 
