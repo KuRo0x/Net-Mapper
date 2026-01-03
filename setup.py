@@ -14,12 +14,12 @@ with open("requirements.txt", "r", encoding="utf-8") as fh:
 setup(
     name="netmapper",
     version="1.0.0",
-    author="Your Name",
-    author_email="your.email@example.com",
+    author="KuRo0x",
+    author_email="walidzt1996@gmail.com",
     description="Network Discovery & Security Monitoring Tool",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/yourusername/net-mapper",
+    url="https://github.com/KuRo0x/Net-Mapper",
     packages=find_packages(),
     classifiers=[
         "Development Status :: 4 - Beta",
